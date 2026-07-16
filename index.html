@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Momentum</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">YOUR EXECUTION SYSTEM</p>
+      <h1>Momentum</h1>
+    </div>
+    <button id="installBtn" class="ghost hidden">Install</button>
+  </header>
+
+  <main>
+    <section class="mission card">
+      <div class="mission-row">
+        <div>
+          <p class="label">Today’s mission</p>
+          <h2 id="missionText">Complete both peak shifts and one career action.</h2>
+        </div>
+        <button id="editMissionBtn" class="icon-btn" aria-label="Edit mission">✎</button>
+      </div>
+    </section>
+
+    <section class="card current-card">
+      <p class="label">Right now</p>
+      <div id="currentTaskArea"></div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <span id="progressText">0%</span>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat card"><span id="streakValue">0</span><small>day streak</small></div>
+      <div class="stat card"><span id="todayDone">0</span><small>tasks done</small></div>
+      <div class="stat card"><span id="weekScore">0%</span><small>7-day score</small></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <p class="label">Today’s flow</p>
+          <h3>Complete one step at a time</h3>
+        </div>
+        <button id="showAllBtn" class="ghost">Show all</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="card log-card">
+      <p class="label">Shift log</p>
+      <div class="form-grid">
+        <label>Hours driven<input id="hoursInput" type="number" min="0" step="0.25" placeholder="0" /></label>
+        <label>Earnings ($)<input id="earningsInput" type="number" min="0" step="0.01" placeholder="0.00" /></label>
+      </div>
+      <button id="saveLogBtn" class="secondary full">Save today’s shift</button>
+      <p id="rateText" class="muted">Hourly rate will appear here.</p>
+    </section>
+
+    <section class="card">
+      <p class="label">Reset without guilt</p>
+      <h3>Started late? Rebuild the rest of today.</h3>
+      <p class="muted">Keeps essential tasks, removes missed time-sensitive steps, and gives you a clean restart.</p>
+      <button id="resetBtn" class="danger full">Emergency reset</button>
+    </section>
+
+    <section class="card weekly-summary-card">
+      <div class="section-head">
+        <div>
+          <p class="label">Weekly earnings</p>
+          <h3>Last 7 days</h3>
+        </div>
+        <span id="weekDaysLogged" class="muted"></span>
+      </div>
+      <div class="weekly-grid">
+        <div class="weekly-stat">
+          <span id="weekTotalHours">0</span>
+          <small>total hours</small>
+        </div>
+        <div class="weekly-stat">
+          <span id="weekTotalEarnings">$0</span>
+          <small>total earned</small>
+        </div>
+        <div class="weekly-stat">
+          <span id="weekAvgRate">—</span>
+          <small>avg / hour</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <p class="label">Recent performance</p>
+          <h3>Last 7 days</h3>
+        </div>
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <dialog id="missionDialog">
+    <form method="dialog" class="dialog-card">
+      <h3>Edit today’s mission</h3>
+      <textarea id="missionInput" rows="4"></textarea>
+      <div class="dialog-actions">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button id="saveMissionBtn" value="default" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
